@@ -1033,3 +1033,10 @@
 - **Düzeltme:** `AppShell` React Router'ın `ScrollRestoration` bileşenini çizer: yeni sayfa en üstten açılır, geri/ileri dönüşte önceki konum geri gelir (#52).
 - **Doğrulama:** Yeni `scroll.test.tsx` (düzeltme olmadan düşer); Vitest 260/260, `tsc -b`, `oxlint`, `vite build`. Yerelde: ana sayfa 439 px → grup sayfası 0 → geri 439 px. Canlıya `covertgift-web:d6212bb` ile dağıtıldı.
 
+
+## 2026-11-29 — Arayüzün açılış hızı
+
+- **Ölçüm:** Canlıda ilk istek arayüzde ~22 sn, API'de (`/health`) ~25 sn sürüyordu; ısınınca sayfa ~0,2 sn. Sebep 0'a ölçeklenen uygulamaların soğuk açılışı. Ayrıca JS/CSS sıkıştırılmadan (~560 KB) gidiyordu.
+- **Karar:** Express ortamına dönmek önerilmedi: internal ingress orada bozuktu (2026-11-16) ve arayüzü ayrı ortama taşımak API'yi dışarı açmayı gerektirirdi. Bunun yerine gzip + arayüz için en az 1 replica seçildi; API 0–1'de kaldı.
+- **Değişiklik:** nginx statik dosyalarda gzip (#53). JSON ve `text/event-stream` listede yok (SSE tamponlanmasın, BREACH). `gzip_proxied any` (Azure ingress vekil olarak iletir).
+- **Doğrulama:** Ölü hedefle (`API_TARGET=http://127.0.0.1:9`) yerel imaj: JS gzip 79 KB, başlıklar aynı, SPA 200, dev ucu 403. Canlı: `covertgift-web:326666b`, min 1 replica; `/` ~0,2 sn, JS `Content-Encoding: gzip`, `/health` `db: up`.

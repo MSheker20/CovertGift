@@ -10,9 +10,9 @@
 
 Go API ve kalıcı React frontend ayrı imajlar olarak paketlenir. PostgreSQL ayrı bir yönetilen serviste çalışır.
 
-## Güncel durum (2026-11-24)
+## Güncel durum (2026-11-29)
 
-- **Açık.** Standart ortam `covertgift-apps` (WorkloadProfiles, yalnızca Consumption profili). API `covertgift-server` (`covertgift-api:8e4ac41`, internal), arayüz `covertgift-web` (`covertgift-web:d6212bb`, external, `API_TARGET=http://covertgift-server`). `main` #52'ye kadar (#51 bu belge). **Adres: https://covertgift.msheker.dev** (Azure'un kendi adresi `covertgift-web.gentlegrass-4f326f37.polandcentral.azurecontainerapps.io` da çalışır).
+- **Açık.** Standart ortam `covertgift-apps` (WorkloadProfiles, yalnızca Consumption profili). API `covertgift-server` (`covertgift-api:8e4ac41`, internal), arayüz `covertgift-web` (`covertgift-web:326666b`, external, `API_TARGET=http://covertgift-server`, **en az 1 replica**). `main` #52'ye kadar; arayüz imajı #53 (gzip) branch'inden. **Adres: https://covertgift.msheker.dev** (Azure'un kendi adresi `covertgift-web.gentlegrass-4f326f37.polandcentral.azurecontainerapps.io` da çalışır).
 - **Express ortamından çıkıldı (2026-11-19).** Eski Express ortamı `covertgift-env` ve uygulamaları (`covertgift-api`, `covertgift-ui`, `covertgift-backend`) silindi. Eski adres (`covertgift-ui.yellowplant-0f3e00f1…`) artık çalışmıyor. Sebep aşağıda, "Olay: Express ortamında internal ingress" bölümünde.
 - **Dağıtımdan önce** canlıda `/health`'e bakılır ve sonucu not edilir. Böylece bir sorun çıkarsa dağıtımdan önce de var olup olmadığı bilinir.
 - Önceki canlı sürüm `a5c65ce` idi. Bu sürümde `users.avatar_url` sütunu elle silindi (aşağıda). Eski API'nin modeli bu sütunu içerdiği için `a5c65ce`'ye dönmek kullanıcı kaydını bozar. Geri dönmeden önce sütun yeniden eklenmeli: `ALTER TABLE users ADD COLUMN avatar_url varchar(255);`.
@@ -53,6 +53,7 @@ Eski etiketler geri dönüş için registry'de durur.
 
 | Tarih | API | Arayüz | Not |
 |---|---|---|---|
+| 2026-11-29 | `covertgift-api:8e4ac41` (değişmedi) | `covertgift-web:326666b` | #53: nginx statik dosyaları gzip ile gönderir (ana JS 257 KB → 79 KB; JSON ve SSE sıkıştırılmaz). Arayüz artık **en az 1 replica** (0'a inmez): ölçülen ilk açılış ~22 sn'den ~0,2 sn'ye indi. API hâlâ 0–1 (soğuk açılışı ~25 sn). Revizyon `covertgift-web--0000006`; dağıtımdan önce ve sonra `/health` `db: up` |
 | 2026-11-24 | `covertgift-api:8e4ac41` (değişmedi) | `covertgift-web:d6212bb` | #52: sayfa geçişinde kaydırma konumu (`ScrollRestoration`); grup sayfası en üstten açılır, geri dönüşte konum korunur. Yalnızca arayüz güncellendi (revizyon `covertgift-web--0000005`); dağıtımdan önce ve sonra `/health` `db: up` |
 | 2026-11-24 | `covertgift-api:8e4ac41` | `covertgift-web:8e4ac41` | #49 e-postayla ekleme artık davet (kabul edince üye), "X gruba katıldı" metni; #50 e2e düzeltmeleri. Şema değişikliği yok. API revizyonu `covertgift-server--0000002`, arayüz `covertgift-web--0000004`. Dağıtımdan önce ve sonra `/health` `db: up`; yalnızca salt-okunur kontroller |
 | 2026-11-24 | `covertgift-api:0617a54` | `covertgift-web:fadbc10` | #48 (`feat/friends`, merge edilmeden dağıtıldı): arkadaşlar, kişisel arkadaşlık linki, Yeni Grup'ta arkadaş seçici, grup davetleri, üst barda Arkadaşlar popup'ı; nginx `/f/` ve `/api/v1/friend-links/` yollarını loglamaz. API revizyonu `covertgift-server--0000001`, arayüz `covertgift-web--0000003`. Dağıtımdan önce ve sonra `/health` `db: up`; yalnızca salt-okunur kontroller (yeni uçlar oturumsuz 401, SPA rotaları 200). Canlıya seed çalıştırılmadı |
@@ -85,7 +86,7 @@ Eski etiketler geri dönüş için registry'de durur.
 - Registry: `covertgiftmsheker.azurecr.io`; imajlar commit kısa kimliğiyle etiketlenir (ör. `f883801`). `demo` etiketi ilk dağıtımın imajıdır.
 - PostgreSQL: `<db-sunucusu>` (gerçek ad Azure portalında, `covertgift-rg` içinde), sürüm 17, B1ms, 32 GiB.
 - İmaj çekme kimliği: `covertgift-acr-pull` (kullanıcı atanmış), registry kapsamında AcrPull.
-- API: 0.5 vCPU / 1 GiB; arayüz: 0.25 vCPU / 0.5 GiB. İkisi de 0–1 replica (API için 1'in üstüne çıkmayın; grup ve bildirim SSE hub'ları bellek içi).
+- API: 0.5 vCPU / 1 GiB; arayüz: 0.25 vCPU / 0.5 GiB. API 0–1 replica (1'in üstüne çıkmayın; grup ve bildirim SSE hub'ları bellek içi). Arayüz 1–1 replica (2026-11-29'dan beri): 0'a inince ilk ziyaretçi ~22 sn bekliyordu; boşta replica Consumption'da düşük boşta ücretiyle faturalanır.
 - DATABASE_URL, JWT_SECRET ve mevcut GEMINI_API_KEY, API'de secret olarak tanımlıdır.
 
 2026-10-19 tarihinde yerel yedek Azure'a aktarıldı. Aktarım sonrası ve API başladıktan
@@ -207,7 +208,7 @@ Dağıtımdan sonra canlıda yalnızca **okuma** kontrolleri yapılır; canlı v
 
 - `/` 200; `/health` 200 ve `db: up` (AutoMigrate başarılı demektir).
 - Oturumsuz `/api/v1/me`, `/api/v1/notifications`, `/api/v1/groups/<id>/cover`, `/api/v1/groups/<id>/pools` ve `/api/v1/invites/<herhangi>` 401 (son ikisi yeni API'nin yanıt verdiğini de gösterir; eski API 404 dönerdi). `/invite/<herhangi>` 200 (SPA).
-- İki Container App de 0–1 replica ve `Running`.
+- API 0–1, arayüz 1–1 replica ve ikisi de `Running`.
 - `/api/v1/dev/*` nginx'te 403 döner; bu engeli canlıda **istek atarak denemeyin**, yerelde ölü hedefle doğrulayın (yukarıdaki "İmajları hazırlama" ve frontend bölümleri). Hazır bir kontrol listesi kullanıyorsanız `/api/v1/dev/` ile başlayan hiçbir satır içermediğinden emin olun.
 
 Kayıt, giriş, grup oluşturma, kapak yükleme ve AI önerisi gibi yazan akışları kullanıcı kendisi dener. Geliştirme sıfırlama endpoint'i frontend nginx'inde (ve eski panel proxy'sinde) engellenir; API'de
