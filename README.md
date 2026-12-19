@@ -4,20 +4,21 @@
 
 **Arkadaşlarınla ortak hediye seç. Hediye alacağın kişi hiçbir şey görmesin.**
 
-[![Canlı demo](https://img.shields.io/badge/Canl%C4%B1%20demo-covertgift.msheker.dev-2f5bff?style=flat-square)](https://covertgift.msheker.dev)
+[![Demo](https://img.shields.io/badge/Demo-covertgift.msheker.dev-2f5bff?style=flat-square)](https://covertgift.msheker.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ffc93c?style=flat-square)](LICENSE)
 ![Go](https://img.shields.io/badge/Go-1.27-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Azure](https://img.shields.io/badge/Azure-Container%20Apps-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
 
-[**Canlı demo**](https://covertgift.msheker.dev) · [Teknik şartname](PROJECT_CONTEXT.md) · [Yol haritası](ROADMAP.md) · [Geliştirme günlüğü](docs/DEVLOG.md)
+[**Demo**](https://covertgift.msheker.dev) · [Teknik şartname](PROJECT_CONTEXT.md) · [Yol haritası](ROADMAP.md) · [Geliştirme günlüğü](docs/DEVLOG.md)
 
 <img src="docs/screenshots/home-dark.png" alt="CovertGift ana ekranı: sıradaki sürpriz, senden bekleyen görevler ve gruplar" width="900">
 
 </div>
 
-> *English:* CovertGift is a collaborative web app for planning group gifts. Friends pool a budget, collect ideas from product links or Gemini AI suggestions, vote, and pick a winner, while the person receiving the gift is kept out of everything (Anti-Spoiler). Go + Gin + PostgreSQL backend, React 19 + TypeScript frontend, deployed on Azure Container Apps. The UI is available in Turkish and English.
+> **Geliştirme durdu (Aralık 2026).** Azure'daki uygulama kapatıldı. [covertgift.msheker.dev](https://covertgift.msheker.dev) artık sunucusuz bir demodur: kişiler uydurma, veriler tarayıcıda tutulur ve sayfa yenilenince sıfırlanır. Kodun tamamı (Go API dahil) burada durur ve yerelde çalışır.
+
+> *English:* **No longer in active development;** the link above is a serverless demo with made-up data. CovertGift is a collaborative web app for planning group gifts. Friends pool a budget, collect ideas from product links or Gemini AI suggestions, vote, and pick a winner, while the person receiving the gift is kept out of everything (Anti-Spoiler). Go + Gin + PostgreSQL backend, React 19 + TypeScript frontend. The UI is available in Turkish and English.
 
 ---
 
@@ -92,7 +93,7 @@ flowchart LR
 
 - **Tek giriş kapısı:** Dışarıya yalnızca nginx açık. API ortamın içinde kalır ve internetten doğrudan erişilemez. nginx, `/api/v1/dev/*` uçlarını kapatır, istek boyutlarını sınırlar ve güvenlik başlıklarını ekler.
 - **Canlı güncellemeler:** Server-Sent Events. Olaylar veri taşımaz; istemci korumalı uçlardan yeniden çeker, böylece Anti-Spoiler kuralları burada da geçerli kalır.
-- **Barındırma:** Azure Container Apps (standart ortam, Consumption profili; boştayken sıfıra ölçeklenir) ve Azure Database for PostgreSQL. Ayrıntılar: [docs/AZURE.md](docs/AZURE.md).
+- **Barındırma:** Demo Vercel'dedir ([kurulum](frontend/README.md#demo-sürümü-sunucusuz)). Tam uygulama Aralık 2026'ya kadar Azure Container Apps ve Azure Database for PostgreSQL üzerindeydi. Ayrıntılar: [docs/AZURE.md](docs/AZURE.md).
 
 ---
 

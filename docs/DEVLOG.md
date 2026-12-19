@@ -1053,4 +1053,7 @@
 - Tüm ekranlar çalışır: kayıt, profil, şifre, fotoğraflar, linkler, hesap silme (demoyu başa döndürür). Yalnızca canlı akış (SSE) yoktur. Ana uygulama ve backend değişmedi; demo verisi ve taklit API normal derlemeye girmez.
 - `frontend/vercel.json`: Vercel'de Root Directory `frontend` seçilir.
 
-**Kalan:** Vercel'e alma, alan adını taşıma, son veritabanı yedeği, Azure'u silme.
+**Kapanış (aynı gün)**
+- Demo Vercel'e alındı, `covertgift.msheker.dev` Vercel'e taşındı.
+- API durduruldu, son veritabanı yedeği alındı ve yerelde geri yüklenerek doğrulandı.
+- `covertgift-rg` kaynak grubu silindi. Ayrıntılar: [AZURE.md](AZURE.md).
