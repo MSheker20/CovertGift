@@ -33,7 +33,7 @@ Oturuma başlamadan önce oku:
 ## Notlar
 - `.env`, `JWT_SECRET` ve `GEMINI_API_KEY` commit edilmez.
 - `POST /api/v1/dev/reset-db` tüm tabloları siler. Varsayılan kapalıdır; yalnızca `ALLOW_DB_RESET=true` + `{"confirm":"RESET"}` ile çalışır. Yine de testlerde çalışan bir API'ye bu ucu asla çağırtma.
-- Azure dağıtımı: `docs/AZURE.md` (imajlar yerel Docker ile derlenir, commit kısa kimliğiyle etiketlenir; `az acr build` kapalı). Canlıda yalnızca okuma kontrolleri yapılır; canlı veriye yazan istek atılmaz.
+- **Geliştirme durdu; Azure 2026-12-19'da silindi** (`docs/AZURE.md` geçmiş kaydıdır). Yayında yalnızca Vercel'deki sunucusuz demo var: `frontend/src/demo/`, `npm --prefix frontend run dev:demo` (:5176). `main`'e birleşen her değişiklik Vercel'de yayına girer.
 - Tarayıcıda denemek için `.claude/launch.json`'daki `api-testdb` + `frontend-testdb` geçici `test-db`'ye bağlanır (yerel veriye dokunmaz; demo verisi `go run ./cmd/seed` ile).
 - Bu projede genel ECC plugin'i kapalıdır (`.claude/settings.json`). Gerekli skill, agent ve komutlar `.claude/` altında projeye özel olarak bulunur.
 

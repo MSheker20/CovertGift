@@ -1,5 +1,9 @@
 # Azure demo dağıtımı
 
+> ⛔ **Kapatıldı (2026-12-19).** `covertgift-rg` kaynak grubu tüm içeriğiyle (uygulamalar, veritabanı, imaj deposu, loglar) kalıcı olarak silindi; geliştirme durdu. `covertgift.msheker.dev` artık Vercel'deki sunucusuz demoyu gösterir (bkz. [frontend/README.md](../frontend/README.md)).
+> Silmeden önce API durduruldu, `pg_dump -Fc` ile son yedek alındı ve yerelde geri yüklenerek 14 tablonun kayıt sayıları karşılaştırıldı. Yedek Git dışında, `~/CovertGift-backups/2026-12-19/` altındadır ve kişisel veri içerir.
+> Aşağısı geçmiş kaydıdır; yeniden kurmak isteyen için rehber olarak durur.
+
 > **Güncel AI modu (2026-11-10'dan beri):** Google Search kapalıdır (`GEMINI_SEARCH_ENABLED=false`).
 > `GEMINI_MODEL=gemini-3.6-flash` (yedek `GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite`, `GEMINI_THINKING_LEVEL=low`) ile tek çağrıda öneri üretilir; fiyatlar doğrulanmamış tahmindir. Model kalıcı 503 verirse API 503 + "servis yoğun" mesajı döner.
 > Model kimlikleri uygulama kodunda sabit değildir. `GEMINI_MODEL` anahtar varsa zorunludur.
@@ -10,7 +14,7 @@
 
 Go API ve kalıcı React frontend ayrı imajlar olarak paketlenir. PostgreSQL ayrı bir yönetilen serviste çalışır.
 
-## Güncel durum (2026-11-29)
+## Kapanmadan önceki durum (2026-11-29)
 
 - **Açık.** Standart ortam `covertgift-apps` (WorkloadProfiles, yalnızca Consumption profili). API `covertgift-server` (`covertgift-api:8e4ac41`, internal), arayüz `covertgift-web` (`covertgift-web:326666b`, external, `API_TARGET=http://covertgift-server`, **en az 1 replica**). `main` #52'ye kadar; arayüz imajı #53 (gzip) branch'inden. **Adres: https://covertgift.msheker.dev** (Azure'un kendi adresi `covertgift-web.gentlegrass-4f326f37.polandcentral.azurecontainerapps.io` da çalışır).
 - **Express ortamından çıkıldı (2026-11-19).** Eski Express ortamı `covertgift-env` ve uygulamaları (`covertgift-api`, `covertgift-ui`, `covertgift-backend`) silindi. Eski adres (`covertgift-ui.yellowplant-0f3e00f1…`) artık çalışmıyor. Sebep aşağıda, "Olay: Express ortamında internal ingress" bölümünde.
