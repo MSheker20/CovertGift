@@ -33,6 +33,9 @@ if (router.state.initialized) {
   })
 }
 
+// Demo sürümünde sahte API ilk istekten önce kurulur; diğer derlemelerde bu dal tamamen atılır.
+if (import.meta.env.MODE === 'demo') await import('@/demo/install')
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>

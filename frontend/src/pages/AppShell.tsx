@@ -7,6 +7,7 @@ import { groupsApi, queryKeys } from '@/api/endpoints'
 import { useAuth } from '@/auth/AuthProvider'
 import { Avatar } from '@/components/Avatar'
 import { GroupThumb } from '@/components/GroupCover'
+import { DemoNotice } from '@/components/DemoNotice'
 import { LanguageSwitch } from '@/components/LanguageSwitch'
 import { Logo, LogoMark } from '@/components/Logo'
 import { FriendsPopover } from '@/components/FriendsPopover'
@@ -20,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { LANGUAGES } from '@/i18n'
+import { DEMO } from '@/lib/demo'
 
 // Yüzen üst bar (kullanıcı isteği, 2026-10-21): sayfanın üstünde, kenarlardan içeride duran
 // yuvarlatılmış tek bar. Solda işaret, yanında grup seçici; sağda dil, bildirim zili ve hesap menüsü.
@@ -43,6 +45,7 @@ export function AppShell() {
           </div>
         </header>
       </div>
+      {DEMO && <DemoNotice />}
       <main className="min-w-0">
         <Outlet />
       </main>

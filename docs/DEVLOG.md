@@ -1040,3 +1040,17 @@
 - **Karar:** Express ortamına dönmek önerilmedi: internal ingress orada bozuktu (2026-11-16) ve arayüzü ayrı ortama taşımak API'yi dışarı açmayı gerektirirdi. Bunun yerine gzip + arayüz için en az 1 replica seçildi; API 0–1'de kaldı.
 - **Değişiklik:** nginx statik dosyalarda gzip (#53). JSON ve `text/event-stream` listede yok (SSE tamponlanmasın, BREACH). `gzip_proxied any` (Azure ingress vekil olarak iletir).
 - **Doğrulama:** Ölü hedefle (`API_TARGET=http://127.0.0.1:9`) yerel imaj: JS gzip 79 KB, başlıklar aynı, SPA 200, dev ucu 403. Canlı: `covertgift-web:326666b`, min 1 replica; `/` ~0,2 sn, JS `Content-Encoding: gzip`, `/health` `db: up`.
+
+---
+
+## 2026-12-19 — Sunucusuz demo sürümü (Vercel hazırlığı)
+
+**Neden:** Geliştirme bırakılıyor; Azure kapatılacak, yerine bakım istemeyen bir demo kalacak.
+
+**Yapılanlar**
+- `vite --mode demo`: `/api` istekleri `src/demo/` içindeki taklit API'den yanıtlanır (`msw` istek eşleştiricisi; service worker yok). Veri uydurmadır, bellekte durur, yenilenince sıfırlanır.
+- Giriş ekranında formun üstünde "Demoyu gez" düğmesi; üst barın altında demo notu ve uygulama içinden bağlantısı olmayan ekranlar (sürpriz, davet linki, arkadaşlık linki).
+- Tüm ekranlar çalışır: kayıt, profil, şifre, fotoğraflar, linkler, hesap silme (demoyu başa döndürür). Yalnızca canlı akış (SSE) yoktur. Ana uygulama ve backend değişmedi; demo verisi ve taklit API normal derlemeye girmez.
+- `frontend/vercel.json`: Vercel'de Root Directory `frontend` seçilir.
+
+**Kalan:** Vercel'e alma, alan adını taşıma, son veritabanı yedeği, Azure'u silme.
