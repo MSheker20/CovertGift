@@ -8,6 +8,7 @@ import { useAuth } from '@/auth/AuthProvider'
 import { FormError, FormField } from '@/components/FormField'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { DEMO } from '@/lib/demo'
 import { errorMessage } from '@/lib/errors'
 import { returnPath } from '@/lib/returnPath'
 import { AuthLayout } from './AuthLayout'
@@ -41,6 +42,15 @@ export function LoginPage() {
 
   return (
     <AuthLayout title={t('auth.loginTitle')} lead={t('auth.loginLead')}>
+      {DEMO && (
+        <div className="mb-6 flex flex-col gap-3">
+          <p className="text-sm leading-6 text-muted">{t('demo.lead')}</p>
+          <Button size="lg" className="w-full" disabled={mutation.isPending} onClick={() => mutation.mutate()}>
+            {t('demo.enter')}
+          </Button>
+          <p className="text-center text-sm text-muted">{t('demo.or')}</p>
+        </div>
+      )}
       <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate={false}>
         <FormError message={error} />
         <FormField id="email" label={t('auth.email')}>

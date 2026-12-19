@@ -27,6 +27,12 @@ Uçtan uca testler kendi geçici `e2e-…@demo.test` kullanıcılarını oluştu
 
 Ayarlar `.env.example` içinde: `API_TARGET` (geliştirme proxy hedefi), `VITE_API_BASE_URL` (üretimde API ayrı bir origin'deyse).
 
+## Demo sürümü (sunucusuz)
+
+`npm run dev:demo` (:5176) ve `npm run build:demo`, uygulamayı API olmadan çalıştırır: `/api` istekleri tarayıcıda `src/demo/handlers.ts` içindeki taklit API'den yanıtlanır, veri `src/demo/data.ts` içindedir ve sayfa yenilenince sıfırlanır. Tüm ekranlar çalışır; yazılan ya da yüklenen hiçbir şey tarayıcıdan çıkmaz. Farklar: link önizleme sayfayı okumaz (ad linkten türetilir), AI önerileri hazır bir listedendir, canlı akış (SSE) yerine aralıklı yenileme vardır. Demo verisi normal derlemeye girmez.
+
+Vercel: projeyi içe aktarırken **Root Directory** `frontend` seçilir; gerisi `vercel.json` içindedir. Ortam değişkeni gerekmez.
+
 ## Yapı
 
 - `src/api/` — fetch istemcisi (`{success, data | error}` zarfı, Bearer token, 401 olayı), uç noktalar ve tipler; `eventStream.ts` (ortak SSE okuyucu, fetch ile; token URL'de değil), `useGroupEvents` (grup akışı; bağlantı yoksa 10 sn, varken 60 sn yenileme), `useNotificationEvents` (kullanıcı bildirim akışı), `useGroupCover` (kapak görseli Bearer ile Blob olarak alınır, `['cover', grup, sürüm]` anahtarıyla önbelleğe alınır, object URL son kullanan ayrılınca serbest bırakılır)

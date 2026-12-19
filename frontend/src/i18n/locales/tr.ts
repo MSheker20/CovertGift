@@ -9,6 +9,17 @@ const tr = {
     networkError: 'Sunucuya ulaşılamadı. API çalışıyor mu?',
     unknownError: 'Bir şeyler ters gitti.',
   },
+  demo: {
+    lead: 'Uydurma kişiler ve hazır gruplarla dolu bir hesap açılır. Kayıt gerekmez.',
+    enter: 'Demoyu gez',
+    notice: 'Bu bir demo: kişiler uydurma, AI önerileri hazır, değişiklikler sayfa yenilenince sıfırlanır.',
+    or: 'ya da formu dene; yazdıkların tarayıcından çıkmaz',
+    screens: 'Demo ekranları',
+    surpriseLink: 'Sana hazırlanan sürprizi açmayı dene',
+    inviteLink: 'Davet linkiyle katıl',
+    friendLink: 'Arkadaşlık linkini aç',
+    disabled: 'Bu özellik demoda kapalı.',
+  },
   nav: {
     friends: 'Arkadaşlar',
     friendsWithRequests_one: 'Arkadaşlar, {{count}} yeni istek',

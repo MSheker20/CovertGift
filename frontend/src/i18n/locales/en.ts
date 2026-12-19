@@ -11,6 +11,17 @@ const en: Messages = {
     networkError: 'Could not reach the server. Is the API running?',
     unknownError: 'Something went wrong.',
   },
+  demo: {
+    lead: 'Opens an account filled with made-up people and sample groups. No sign-up needed.',
+    enter: 'Explore the demo',
+    notice: 'This is a demo: the people are made up, AI ideas are prewritten, and changes reset when you reload.',
+    or: 'or try the form; nothing you type leaves your browser',
+    screens: 'Demo screens',
+    surpriseLink: 'Try opening the surprise planned for you',
+    inviteLink: 'Join with an invite link',
+    friendLink: 'Open a friend link',
+    disabled: 'This feature is turned off in the demo.',
+  },
   nav: {
     friends: 'Friends',
     friendsWithRequests_one: 'Friends, {{count}} new request',

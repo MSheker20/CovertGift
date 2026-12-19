@@ -24,6 +24,17 @@
       "port": 5174
     },
     {
+      "name": "frontend-demo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "frontend",
+        "run",
+        "dev:demo"
+      ],
+      "port": 5176
+    },
+    {
       "name": "api-testdb",
       "runtimeExecutable": "go",
       "runtimeArgs": [
